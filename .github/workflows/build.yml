@@ -16,6 +16,9 @@ jobs:
       - name: Resolve dependencies
         run: xcodebuild -resolvePackageDependencies -project CalorieCop.xcodeproj -scheme CalorieCop
 
+      - name: Create Secrets.swift
+        run: cp CalorieCop/Services/Secrets.swift.template CalorieCop/Services/Secrets.swift
+
       - name: Build with xcodebuild
         run: |
           xcodebuild -project CalorieCop.xcodeproj -scheme CalorieCop -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
