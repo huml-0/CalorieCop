@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -18,6 +18,20 @@ jobs:
 
       - name: Create Secrets.swift
         run: cp CalorieCop/Services/Secrets.swift.template CalorieCop/Services/Secrets.swift
+
+      - name: Fix AppIcon Contents.json
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          path = 'CalorieCop/Assets.xcassets/AppIcon.appiconset/Contents.json'
+          if os.path.exists(path):
+              with open(path, 'r') as f:
+                  data = json.load(f)
+              # 移除 iPad 图标条目，避免 Xcode 16 actool 报错
+              data["icons"] = [i for i in data.get("icons", []) if i.get("idiom") != "ipad"]
+              with open(path, 'w') as f:
+                  json.dump(data, f, indent=2)
+          EOF
 
       - name: Build with xcodebuild
         run: |
