@@ -17,7 +17,15 @@ jobs:
         run: xcodebuild -resolvePackageDependencies -project CalorieCop.xcodeproj -scheme CalorieCop
 
       - name: Create Secrets.swift
-        run: cp CalorieCop/Services/Secrets.swift.template CalorieCop/Services/Secrets.swift
+        run: |
+          cat > CalorieCop/Services/Secrets.swift <<'EOF'
+          import Foundation
+
+          enum Secrets {
+              static let miniMaxAPIKey = "your_api_key_here"
+              static let qwenAPIKey = "your_qwen_api_key_here"
+          }
+          EOF
 
       - name: Fix AppIcon Contents.json
         run: |
